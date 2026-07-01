@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — SkillSprint - AI Interview Coach </title>
+    <link rel="icon" href="../public/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/base.css?v=16" />
+    <link rel="stylesheet" href="../css/3d-effects.css?v=16" />
+    <link rel="stylesheet" href="../css/animations.css?v=16" />
+    <link rel="stylesheet" href="../css/components.css?v=16" />
+    <link rel="stylesheet" href="../css/dashboard.css?v=16" />
+    <style>
+        /* ── Quick-start card components ── */
+        .format-steps {
+            display: flex; flex-direction: column; gap: 8px;
+            margin: 1rem 0 1.25rem;
+        }
+        .format-step {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 10px;
+            font-size: 0.82rem; color: rgba(255,255,255,0.9);
+        }
+        .format-step-icon {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; flex-shrink: 0;
+        }
+        .format-step-info { flex: 1; min-width: 0; }
+        .format-step-title { font-weight: 700; font-size: 0.82rem; }
+        .format-step-desc  { font-size: 0.72rem; opacity: .7; margin-top: 1px; }
+        .format-step-badge {
+            font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+            border-radius: 20px; background: rgba(255,255,255,0.2);
+            color: #fff; white-space: nowrap;
+        }
+        .btn-start-interview {
+            width: 100%;
+            background: #fff;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 13px 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+        .btn-start-interview:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+        }
+
+        /* ══════════════════════════════════════════════
+           NUCLEAR MOBILE FIX — prevents ALL horizontal overflow
+           Applied inline so it can't be cached/overridden
+           ══════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            html, body {
+                overflow-x: hidden !important;
+                max-width: 100vw !important;
+                width: 100% !important;
+            }
+            .dashboard-layout,
+            .dashboard-body,
+            .dashboard-cols,
+            .dashboard-cols > div,
+            .interviews-section,
+            .quick-start-card,
+            .resume-card,
+            .stats-grid,
+            .trend-wrap,
+            .nav,
+            .page-header,
+            .section-heading,
+            main {
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+                box-sizing: border-box !important;
+            }
+            .dashboard-cols {
+                grid-template-columns: 1fr !important;
+                width: 100% !important;
+            }
+            .interview-row,
+            .interview-row.card,
+            a.interview-row {
+                max-width: 100% !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+            .interview-row-left {
+                flex: 0 1 55% !important;
+                max-width: 55% !important;
+                min-width: 0 !important;
+                overflow: hidden !important;
+            }
+            .interview-row-right {
+                flex: 0 1 auto !important;
+                max-width: 42% !important;
+                margin-left: auto !important;
+                overflow: hidden !important;
+            }
+            .interview-row-right .chip {
+                max-width: 80px !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                white-space: nowrap !important;
+                font-size: 0.58rem !important;
+                padding: 2px 5px !important;
+            }
+            .resume-active-name,
+            .resume-active-info {
+                max-width: 100% !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                white-space: nowrap !important;
+            }
+            .format-step {
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .quick-start-card p {
+                word-break: break-word !important;
+                overflow-wrap: break-word !important;
+            }
+            /* Hide the decorative circle that extends past card edge */
+            .quick-start-card::before {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Nav -->
+    <nav class="nav">
+        <a class="nav-brand" href="/pages/dashboard.html">
+            <div class="nav-logo"><img src="../public/skill-sprint-logo.svg" alt="SkillSprint Logo" /></div>
+            SkillSprint <span style="font-size:0.8rem;font-weight:500;color:var(--text-muted);margin-left:4px;">- AI Interview Coach</span>
+        </a>
+        <div class="nav-actions">
+            <a href="/pages/history.html" class="btn btn-secondary btn-sm">📋 <span class="nav-btn-text" style="display: none;">History</span></a>
+            <a href="/pages/profile.html" class="nav-user">
+                <div class="avatar avatar-sm" id="nav-avatar">?</div>
+                <span class="nav-user-name" id="nav-name">…</span>
+            </a>
+            <button class="btn btn-ghost btn-sm" data-action="logout">🚪 <span class="nav-btn-text" style="display: none;">Sign out</span></button>
+        </div>
+    </nav>
+
+    <!-- Body -->
+    <main class="dashboard-body page-enter">
+
+        <div class="page-header">
+            <h1>Dashboard</h1>
+            <p>Track your interview practice and performance.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid stagger">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-purple">📋</div>
+                <div class="stat-value" id="stat-total">—</div>
+                <div class="stat-label">Total sessions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-teal">✅</div>
+                <div class="stat-value" id="stat-completed">—</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-amber">⭐</div>
+                <div class="stat-value" id="stat-avg">—</div>
+                <div class="stat-label">Avg score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-blue">🏆</div>
+                <div class="stat-value" id="stat-best">—</div>
+                <div class="stat-label">Best score</div>
+            </div>
+        </div>
+
+        <!-- Two-col layout -->
+        <div class="dashboard-cols">
+
+            <!-- Left: recent interviews -->
+            <div>
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">Activity</div>
+                        <h3 style="margin-top:0.5rem">Recent interviews</h3>
+                    </div>
+                    <a href="/pages/history.html" class="btn btn-ghost btn-sm">View all →</a>
+                </div>
+
+                <div class="interviews-section" id="interview-list">
+                    <div class="skeleton" style="height:66px;border-radius:var(--radius-lg)"></div>
+                    <div class="skeleton" style="height:66px;border-radius:var(--radius-lg)"></div>
+                    <div class="skeleton" style="height:66px;border-radius:var(--radius-lg)"></div>
+                </div>
+
+                <div id="no-interviews" class="empty-state hidden">
+                    <div class="empty-state-icon">🎙️</div>
+                    <h4>No interviews yet</h4>
+                    <p>Start your first mock interview to see results here.</p>
+                </div>
+
+                <div class="trend-wrap mt-3" id="trend-section" style="display:none">
+                    <div class="trend-label">Score trend (last 5)</div>
+                    <div id="trend-chart"></div>
+                </div>
+            </div>
+
+            <!-- Right: quick start + resume -->
+            <div>
+                <!-- Quick start card -->
+                <div class="quick-start-card">
+                    <div class="eyebrow" style="background: rgba(255,255,255,0.16); color:#fff; border-color: rgba(255,255,255,0.24); margin-bottom:0.75rem">Practice flow</div>
+                    <h3>Start a new interview</h3>
+                    <p>3-section AI interview: MCQ → Coding → Video. Personalised from your resume.</p>
+
+                    <div class="format-steps">
+                        <div class="format-step">
+                            <div class="format-step-icon">📝</div>
+                            <div class="format-step-info">
+                                <div class="format-step-title">Section 1 — MCQ</div>
+                                <div class="format-step-desc">5 multiple-choice concept questions</div>
+                            </div>
+                            <div class="format-step-badge">5 Qs</div>
+                        </div>
+                        <div class="format-step">
+                            <div class="format-step-icon">💻</div>
+                            <div class="format-step-info">
+                                <div class="format-step-title">Section 2 — Coding</div>
+                                <div class="format-step-desc">2 coding challenges with live runner</div>
+                            </div>
+                            <div class="format-step-badge">2 Qs</div>
+                        </div>
+                        <div class="format-step">
+                            <div class="format-step-icon">🎥</div>
+                            <div class="format-step-info">
+                                <div class="format-step-title">Section 3 — Video Interview</div>
+                                <div class="format-step-desc">Adaptive technical + behavioral follow-ups based on your profile.</div>
+                            </div>
+                            <div class="format-step-badge">Varies</div>
+                        </div>
+                    </div>
+
+                    <button id="open-modal-btn" class="btn-start-interview">
+                        🚀 Start Full Interview
+                    </button>
+                    <a href="/pages/resume-chat.html" class="btn btn-secondary btn-full" style="margin-top:0.75rem">💬 Open Resume Coach</a>
+                </div>
+
+                <!-- Resume card -->
+                <div class="card resume-card" style="margin-top:1.25rem">
+                    <div class="section-heading" style="margin-bottom:1rem">
+                        <div>
+                            <div class="eyebrow">Resume</div>
+                            <h3 style="font-size:0.95rem; margin-top:0.45rem">Your resume</h3>
+                        </div>
+                    </div>
+
+                    <div id="resume-active-wrap" class="hidden">
+                        <div class="resume-active" style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface-2);border-radius:var(--radius-md);border:1px solid var(--border)">
+                            <div class="resume-active-icon">📄</div>
+                            <div class="resume-active-info" style="flex:1;min-width:0">
+                                <div class="resume-active-name" id="resume-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:0.875rem">—</div>
+                                <div class="resume-active-sub" style="font-size:0.75rem;color:var(--text-muted)">Active resume</div>
+                            </div>
+                            <button id="change-resume-btn" class="btn btn-ghost btn-sm" style="flex-shrink:0;font-size:0.75rem">Change</button>
+                        </div>
+                    </div>
+
+                    <div id="upload-zone-wrap">
+                        <label class="upload-zone" for="resume-file" style="margin-top:0.75rem;display:block;cursor:pointer">
+                            <div class="upload-zone-icon">📤</div>
+                            <p><strong>Click to upload</strong> a PDF or plain text file</p>
+                            <p style="font-size:0.75rem;margin-top:4px;color:var(--text-muted)">Max 5 MB</p>
+                            <input type="file" id="resume-file" accept=".pdf,.txt" style="display:none" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- New interview modal -->
+<div id="new-interview-modal" class="modal-backdrop hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title">New Interview</span>
+            <button id="close-modal-btn" class="modal-close">✕</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap">
+            <span class="chip">📝 <strong id="chip-mcq">8</strong> MCQ</span>
+            <span class="chip chip-teal">💻 <strong id="chip-coding">2</strong> Coding</span>
+            <span class="chip chip-blue">🎥 <strong id="chip-video">6</strong> Video</span>
+        </div>
+
+        <form id="new-interview-form" novalidate>
+
+            <div class="field">
+                <label for="role">Target role <span style="color:var(--danger)">*</span></label>
+                <input id="role" type="text" class="input"
+                    placeholder="e.g. Frontend Engineer, Data Scientist" required />
+            </div>
+
+            <div class="field">
+                <label for="exp-level">Experience level</label>
+                <select id="exp-level" class="input">
+                    <option value="entry">Entry level (0–2 yrs)</option>
+                    <option value="mid" selected>Mid level (2–5 yrs)</option>
+                    <option value="senior">Senior (5–8 yrs)</option>
+                    <option value="lead">Lead / Staff (8+ yrs)</option>
+                </select>
+            </div>
+
+            <div class="field grid-3" style="gap:12px;">
+                <div>
+                    <label for="mcq-count">MCQ questions</label>
+                    <input id="mcq-count" type="number" class="input" min="4" max="20" value="8" />
+                </div>
+                <div>
+                    <label for="coding-count">Coding questions</label>
+                    <input id="coding-count" type="number" class="input" min="1" max="5" value="2" />
+                </div>
+                <div>
+                    <label for="video-count">Video questions</label>
+                    <input id="video-count" type="number" class="input" min="1" max="10" value="6" />
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="topics">Preferred topics</label>
+                <input id="topics" type="text" class="input"
+                    placeholder="e.g. React, algorithms, system design" />
+                <div class="text-xs text-muted" style="margin-top:0.35rem">Comma-separated focus areas for the interview.</div>
+            </div>
+
+            <div class="field">
+                <label>Resume source</label>
+                <div class="tab-bar" style="margin-bottom:1rem">
+                    <button type="button" class="tab-btn active" id="tab-uploaded">📄 Use uploaded resume</button>
+                    <button type="button" class="tab-btn" id="tab-paste">✏️ Paste text</button>
+                </div>
+
+                <div id="resume-uploaded-section">
+                    <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface-2);border-radius:var(--radius-md);border:1px solid var(--border)">
+                        <span style="font-size:1.5rem">📄</span>
+                        <div style="flex:1;min-width:0">
+                            <div id="modal-resume-name" style="font-weight:600;font-size:0.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-primary)">
+                                No resume uploaded yet
+                            </div>
+                            <div style="font-size:0.75rem;color:var(--text-muted)">Your active resume</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-muted" style="margin-top:6px">
+                        No resume? Switch to the "Paste text" tab above.
+                    </p>
+                </div>
+
+                <div id="resume-paste-section" class="hidden">
+                    <textarea id="resume-text" class="input" rows="7"
+                        placeholder="Paste your full resume text here…"></textarea>
+                </div>
+            </div>
+
+            <button id="start-btn" type="submit"
+                class="btn btn-primary btn-full btn-lg ripple" style="margin-top:0.5rem">
+                🚀 Start Interview →
+            </button>
+        </form>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+<script type="module">
+import { resumeApi, interviewApi, authApi } from '../js/api.js';
+import { requireAuth, showToast, $, $$, formatDate, scoreColor, initials, setLoading, hideEl, showEl } from '../js/utils.js';
+
+let currentUser = null;
+
+(async () => {
+    currentUser = await requireAuth();
+    if (!currentUser) return;
+    renderNav();
+    await Promise.all([loadStats(), loadRecentInterviews(), loadActiveResume()]);
+    setupModal();
+    setupLogout();
+    setupResumeUpload();
+})();
+
+function renderNav() {
+    const avatarEl = $('#nav-avatar');
+    const nameEl   = $('#nav-name');
+    if (avatarEl) avatarEl.textContent = initials(currentUser.name);
+    if (nameEl)   nameEl.textContent   = currentUser.name;
+}
+
+async function loadActiveResume() {
+    try {
+        const { resume } = await resumeApi.getActive();
+        if (resume) showActiveResume(resume.originalName);
+    } catch (_) {}
+}
+
+async function loadStats() {
+    try {
+        const { stats } = await (await import('../js/api.js')).userApi.getStats();
+        setText('#stat-total',     stats.total ?? 0);
+        setText('#stat-completed', stats.completed ?? 0);
+        setText('#stat-avg',       stats.avgScore ? `${stats.avgScore}/10` : '—');
+        setText('#stat-best',      stats.best     ? `${stats.best}/10`     : '—');
+        if (stats.trend?.length >= 2) {
+            document.getElementById('trend-section').style.display = 'block';
+            renderTrend(stats.trend);
+        }
+    } catch (err) {
+        console.error('Stats error:', err);
+    }
+}
+
+function renderTrend(trend) {
+    const wrap = $('#trend-chart');
+    if (!wrap || trend.length < 2) return;
+    const max = 10, h = 60, w = wrap.clientWidth || 260;
+    const step = w / (trend.length - 1);
+    const points = trend.map((t, i) => `${i * step},${h - (t.score / max) * h}`).join(' ');
+    wrap.innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:60px">
+      <defs>
+        <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <polyline points="${points}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+      ${trend.map((t, i) => {
+          const x = i * step, y = h - (t.score / max) * h;
+          return `<circle cx="${x}" cy="${y}" r="3" fill="var(--accent)"/>`;
+      }).join('')}
+    </svg>`;
+}
+
+async function loadRecentInterviews() {
+    const list  = $('#interview-list');
+    const empty = $('#no-interviews');
+    if (!list) return;
+    try {
+        const { interviews } = await interviewApi.history(1, 5);
+        if (!interviews || interviews.length === 0) {
+            list.innerHTML = '';
+            showEl(empty);
+            return;
+        }
+        hideEl(empty);
+        list.innerHTML = interviews.map(iv => {
+            const score = iv.report?.scores?.overall;
+            const dot   = score ? `<span class="chip" style="background:none;color:${scoreColor(score)};border-color:${scoreColor(score)}">${score}/10</span>` : '';
+            const statusColor = { completed:'var(--success)', in_progress:'var(--warning)' }[iv.status] || 'var(--text-muted)';
+            const badge = `<span class="chip" style="font-size:0.7rem;color:${statusColor};border-color:${statusColor};background:none">${iv.status.replace('_',' ')}</span>`;
+            return `
+            <a href="/pages/report.html?id=${iv._id}" class="interview-row card card-hover" style="padding:0.875rem 1.125rem">
+              <div class="interview-row-left">
+                <div class="avatar avatar-sm" style="flex-shrink:0">${initials(iv.role)}</div>
+                <div style="min-width:0;overflow:hidden;flex:1">
+                  <div class="font-semibold" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(iv.role)}</div>
+                  <div class="text-xs text-muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${iv.expLevel} · ${formatDate(iv.createdAt)}</div>
+                </div>
+              </div>
+              <div class="interview-row-right" style="flex-shrink:0">${dot}${badge}</div>
+            </a>`;
+        }).join('');
+    } catch (err) {
+        list.innerHTML = '';
+        showEl(empty);
+    }
+}
+
+function setupModal() {
+    const modal    = $('#new-interview-modal');
+    const closeBtn = $('#close-modal-btn');
+    const form     = $('#new-interview-form');
+    const btn      = $('#start-btn');
+
+    $('#open-modal-btn')?.addEventListener('click', async () => {
+        modal?.classList.remove('hidden');
+        try {
+            const { resume } = await resumeApi.getActive();
+            if (resume) {
+                const nameEl = $('#modal-resume-name');
+                if (nameEl) nameEl.textContent = resume.originalName;
+            }
+        } catch (_) {}
+    });
+
+    closeBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
+    modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+    $('#tab-uploaded')?.addEventListener('click', () => {
+        $('#tab-uploaded').classList.add('active');
+        $('#tab-paste').classList.remove('active');
+        showEl($('#resume-uploaded-section'));
+        hideEl($('#resume-paste-section'));
+    });
+
+    $('#tab-paste')?.addEventListener('click', () => {
+        $('#tab-paste').classList.add('active');
+        $('#tab-uploaded').classList.remove('active');
+        hideEl($('#resume-uploaded-section'));
+        showEl($('#resume-paste-section'));
+    });
+
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const role     = $('#role').value.trim();
+        const expLevel = $('#exp-level').value;
+        if (!role) { showToast('Please enter a target role', 'warning'); return; }
+
+        const usingPaste = !$('#resume-paste-section').classList.contains('hidden');
+        const resumeText = usingPaste ? $('#resume-text')?.value?.trim() : null;
+        if (usingPaste && !resumeText) { showToast('Please paste your resume text', 'warning'); return; }
+
+        setLoading(btn, true, 'Preparing interview…');
+        try {
+            let body = { role, expLevel };
+            if (usingPaste) {
+                body.resumeText = resumeText;
+            } else {
+                const { resume } = await resumeApi.getActive();
+                if (!resume) {
+                    showToast('No resume found. Upload one or paste text.', 'warning');
+                    setLoading(btn, false, '🚀 Start Interview →');
+                    return;
+                }
+                body.resumeId = resume.id || resume._id;
+            }
+            const { interview } = await interviewApi.setup(body);
+            // Always go to unified interview page
+            window.location.href = `/pages/interview.html?id=${interview.id}`;
+        } catch (err) {
+            showToast(err.message || 'Could not start interview', 'error');
+            setLoading(btn, false, '🚀 Start Interview →');
+        }
+    });
+}
+
+function setupResumeUpload() {
+    $('#change-resume-btn')?.addEventListener('click', () => {
+        $('#upload-zone-wrap')?.classList.toggle('hidden');
+    });
+    $('#resume-file')?.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+            showToast('Uploading...', 'info');
+            await resumeApi.uploadFile(file);
+            showToast('Resume saved ✅', 'success');
+            showActiveResume(file.name);
+        } catch (err) {
+            showToast(err.message || 'Upload failed', 'error');
+        }
+    });
+}
+
+function showActiveResume(name) {
+    showEl($('#resume-active-wrap'));
+    hideEl($('#upload-zone-wrap'));
+    const nameEl = $('#resume-name');
+    if (nameEl) nameEl.textContent = name;
+}
+
+function setupLogout() {
+    $$('[data-action="logout"]').forEach(el => {
+        el.addEventListener('click', async () => {
+            try { await authApi.logout(); } catch (_) {}
+            sessionStorage.clear();
+            window.location.href = '/pages/login.html';
+        });
+    });
+}
+
+function setText(sel, val) { const el=$(sel); if(el) el.textContent=val; }
+function escHtml(str='') {
+    return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ── Post-load overflow catcher ──
+   Runs after everything is rendered (including JS-injected rows)
+   and force-constrains any element wider than the viewport. */
+function fixMobileOverflow() {
+    if (window.innerWidth > 768) return;
+    const vw = document.documentElement.clientWidth;
+    document.querySelectorAll('*').forEach(el => {
+        if (el.scrollWidth > vw) {
+            el.style.maxWidth = '100%';
+            el.style.overflowX = 'hidden';
+            el.style.boxSizing = 'border-box';
+        }
+    });
+}
+// Run after initial render
+setTimeout(fixMobileOverflow, 500);
+// Run again after interviews load (they're async)
+setTimeout(fixMobileOverflow, 2000);
+// Run on resize
+window.addEventListener('resize', fixMobileOverflow);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+node_modules/
+.env
+*.log
+dist/
+uploads/
+.DS_Store
+coverage/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.early.coverage/
+
+# Documentation
+project_report.md
+interviq_agentic_ai_report.md
+interviq_challenges_report.md
+local_setup_guide.md
+
+Logo.png
