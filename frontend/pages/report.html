@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Report — SkillSprint - AI Interview Coach </title>
+    <title>Report — SkillSprint</title>
+    <meta name="description" content="View your interview feedback, strengths, and areas to improve." />
     <link rel="icon" href="../public/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-        <script src="../js/theme.js"></script>
-<link rel="stylesheet" href="../css/base.css?v=16" />
-    <link rel="stylesheet" href="../css/3d-effects.css?v=16" />
-    <link rel="stylesheet" href="../css/animations.css?v=16" />
-    <link rel="stylesheet" href="../css/components.css?v=16" />
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/3d-effects.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
     <style>
         /* Two-column layout */
         .review-layout {
@@ -66,7 +69,7 @@
         
         /* Navigator Sidebar */
         .navigator-sidebar {
-            background: linear-gradient(145deg, var(--surface) 0%, var(--surface-elevated) 100%);
+            background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             padding: 1.25rem;
@@ -182,7 +185,7 @@
 
         /* Details Pane */
         .details-pane {
-            background: linear-gradient(145deg, var(--surface) 0%, var(--surface-elevated) 100%);
+            background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             padding: 1.75rem;
@@ -388,11 +391,17 @@
 <nav class="nav">
     <a class="nav-brand" href="dashboard.html">
         <div class="nav-logo"><img src="../public/skill-sprint-logo.svg" alt="SkillSprint Logo" /></div>
-        SkillSprint <span style="font-size:0.8rem;font-weight:500;color:var(--text-muted);margin-left:4px;">- AI Interview Coach</span>
+        SkillSprint <span class="nav-brand-subtitle font-medium text-xs text-muted mt-1">AI Coach</span>
     </a>
     <div class="nav-actions">
-        <button id="download-pdf-btn" class="btn btn-primary btn-sm">📄 <span class="nav-btn-text" style="display: none;">Download PDF</span></button>
-        <a href="dashboard.html" class="btn btn-secondary btn-sm">← <span class="nav-btn-text" style="display: none;">Dashboard</span></a>
+        <button id="download-pdf-btn" class="btn btn-primary btn-sm" title="Download Report PDF">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="nav-btn-text">Download PDF</span>
+        </button>
+        <a href="dashboard.html" class="btn btn-secondary btn-sm" title="Back to Dashboard">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span class="nav-btn-text">Dashboard</span>
+        </a>
     </div>
 </nav>
 
@@ -434,11 +443,17 @@
     <!-- Strengths + Areas to improve -->
     <div class="grid-2" style="gap:1.25rem;margin-bottom:1.25rem">
         <div class="card">
-            <h3 style="margin-bottom:1rem;color:var(--success)">✅ Strengths</h3>
+            <h3 style="margin-bottom:1rem;color:var(--success);display:flex;align-items:center;gap:6px">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" style="stroke:var(--success)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Strengths
+            </h3>
             <ul id="strengths-list" style="display:flex;flex-direction:column;gap:8px"></ul>
         </div>
         <div class="card">
-            <h3 style="margin-bottom:1rem;color:var(--warning)">⚡ Areas to improve</h3>
+            <h3 style="margin-bottom:1rem;color:var(--warning);display:flex;align-items:center;gap:6px">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" style="stroke:var(--warning)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Areas to improve
+            </h3>
             <ul id="improve-list" style="display:flex;flex-direction:column;gap:8px"></ul>
         </div>
     </div>
@@ -451,7 +466,10 @@
 
     <!-- Recommendations -->
     <div class="card" style="margin-bottom:2rem">
-        <h3 style="margin-bottom:1rem">💡 Recommendations</h3>
+        <h3 style="margin-bottom:1rem;display:flex;align-items:center;gap:6px">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" style="stroke:var(--accent-light)"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/></svg>
+            Recommendations
+        </h3>
         <ol id="recommendations-list" style="display:flex;flex-direction:column;gap:10px;padding-left:1.25rem;list-style:decimal"></ol>
     </div>
 
@@ -481,7 +499,7 @@
             <!-- Right: Details Pane -->
             <div class="details-pane" id="details-pane">
                 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 300px; color: var(--text-muted); text-align: center; padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">👈</div>
+                    <svg class="icon icon-lg" style="margin-bottom:1rem;stroke:var(--text-muted)" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                     <p style="font-weight: 500; font-size: 1rem; color: var(--text-secondary);">Select a question from the navigator on the left to review the details and answers</p>
                 </div>
             </div>
@@ -501,27 +519,5 @@
 <div id="toast-container"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script type="module" src="../js/report.js"></script>
-<script>
-/* ── Post-load overflow catcher ──
-   Runs after everything is rendered (including JS-injected rows)
-   and force-constrains any element wider than the viewport. */
-function fixMobileOverflow() {
-    if (window.innerWidth > 768) return;
-    const vw = document.documentElement.clientWidth;
-    document.querySelectorAll('*').forEach(el => {
-        if (el.scrollWidth > vw) {
-            el.style.maxWidth = '100%';
-            el.style.overflowX = 'hidden';
-            el.style.boxSizing = 'border-box';
-        }
-    });
-}
-// Run after initial render
-setTimeout(fixMobileOverflow, 500);
-// Run again after dynamic data load
-setTimeout(fixMobileOverflow, 2000);
-// Run on resize
-window.addEventListener('resize', fixMobileOverflow);
-</script>
 </body>
 </html>

@@ -3,120 +3,128 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Profile — SkillSprint - AI Interview Coach </title>
+    <title>Profile — SkillSprint</title>
+    <meta name="description" content="Manage your account details and security." />
     <link rel="icon" href="../public/favicon.ico"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-        <script src="../js/theme.js"></script>
-<link rel="stylesheet" href="../css/base.css?v=16"/>
-    <link rel="stylesheet" href="../css/3d-effects.css?v=16"/>
-    <link rel="stylesheet" href="../css/animations.css?v=16"/>
-    <link rel="stylesheet" href="../css/components.css?v=16"/>
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/3d-effects.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
 </head>
 <body>
 
-<nav class="nav">
-    <a class="nav-brand" href="/pages/dashboard.html">
-        <div class="nav-logo"><img src="../public/skill-sprint-logo.svg" alt="SkillSprint Logo" /></div> SkillSprint <span style="font-size:0.8rem;font-weight:500;color:var(--text-muted);margin-left:4px;">- AI Interview Coach</span>
-    </a>
-    <div class="nav-actions">
-        <a href="/pages/dashboard.html" class="btn btn-secondary btn-sm">← <span class="nav-btn-text" style="display: none;">Dashboard</span></a>
-        <button class="btn btn-ghost btn-sm" data-action="logout">🚪 <span class="nav-btn-text" style="display: none;">Sign out</span></button>
-    </div>
-</nav>
-
-<main class="container" style="max-width:640px;padding:2rem 1.5rem">
-
-    <div class="page-header page-enter" style="margin-bottom:2rem">
-        <div class="eyebrow">Account</div>
-        <h1>Profile</h1>
-        <p>Manage your account details and security.</p>
-    </div>
-
-    <!-- Avatar + Info card -->
-    <div class="card" style="margin-bottom:1.25rem">
-        <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.75rem">
-            <div class="avatar avatar-lg" id="profile-avatar"
-                style="width:64px;height:64px;font-size:1.5rem;border-radius:50%;
-                       background:linear-gradient(135deg,var(--purple-400),var(--accent));
-                       display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">
-                ?
-            </div>
-            <div>
-                <div id="profile-name"
-                    style="font-size:1.2rem;font-weight:700;color:var(--text-primary);margin-bottom:2px">
-                    Loading…
-                </div>
-                <div id="profile-email"
-                    style="font-size:0.875rem;color:var(--text-muted);margin-bottom:6px">
-                    …
-                </div>
-                <div id="verified-badge" class="chip chip-teal" style="display:none;font-size:0.72rem">
-                    ✓ Email verified
-                </div>
-            </div>
-        </div>
-
-        <form id="profile-form" novalidate>
-            <div class="field">
-                <label for="name">Display name</label>
-                <input id="name" type="text" class="input" placeholder="Your full name" required/>
-            </div>
-            <button type="submit" id="profile-save-btn" class="btn btn-primary ripple">
-                Save changes
+<div class="dashboard-layout">
+    <!-- Nav -->
+    <nav class="nav">
+        <a class="nav-brand" href="/pages/dashboard.html">
+            <div class="nav-logo"><img src="../public/skill-sprint-logo.svg" alt="SkillSprint Logo" /></div>
+            SkillSprint <span class="nav-brand-subtitle font-medium text-xs text-muted mt-1">AI Coach</span>
+        </a>
+        <div class="nav-actions">
+            <a href="/pages/dashboard.html" class="btn btn-secondary btn-sm" title="Back to Dashboard">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span class="nav-btn-text">Dashboard</span>
+            </a>
+            <button class="btn btn-ghost btn-sm" data-action="logout" title="Sign out">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span class="nav-btn-text">Sign out</span>
             </button>
-        </form>
-    </div>
-
-    <!-- Change password -->
-    <div class="card" style="margin-bottom:1.25rem">
-        <h3 style="margin-bottom:1.25rem;font-size:1rem">Change password</h3>
-        <div id="pwd-success" class="alert alert-success hidden" style="margin-bottom:1rem">
-            ✅ Password updated successfully!
         </div>
-        <div id="pwd-error" class="alert alert-error hidden" style="margin-bottom:1rem"></div>
-        <form id="password-form" novalidate>
-            <div class="field">
-                <label for="current-password">Current password</label>
-                <input id="current-password" type="password" class="input" placeholder="Your current password"/>
-            </div>
-            <div class="field">
-                <label for="new-password">New password</label>
-                <input id="new-password" type="password" class="input" placeholder="Min 8 characters"/>
-            </div>
-            <div class="field">
-                <label for="confirm-new-password">Confirm new password</label>
-                <input id="confirm-new-password" type="password" class="input" placeholder="Repeat new password"/>
-            </div>
-            <button type="submit" id="password-save-btn" class="btn btn-primary ripple">
-                Update password
-            </button>
-        </form>
-    </div>
+    </nav>
 
-    <!-- Stats -->
-    <div class="card">
-        <h3 style="margin-bottom:1.25rem;font-size:1rem">Your stats</h3>
-        <div class="grid-2" style="gap:1rem">
-            <div style="text-align:center;padding:1.25rem;background:var(--surface-2);border-radius:var(--radius-lg)">
-                <div class="stat-value" id="p-total" style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">—</div>
-                <div class="stat-label" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Total interviews</div>
+    <!-- Main Content -->
+    <main class="dashboard-body page-enter" style="max-width: 680px; margin: 0 auto; width: 100%;">
+        <div class="page-header">
+            <div class="eyebrow">Account</div>
+            <h1>Profile Settings</h1>
+            <p>Manage your account details and security.</p>
+        </div>
+
+        <div class="stagger">
+            <!-- Profile Info Card -->
+            <div class="card mb-3">
+                <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.75rem;flex-wrap:wrap">
+                    <div class="avatar avatar-lg" id="profile-avatar">?</div>
+                    <div>
+                        <div id="profile-name" style="font-size:1.25rem;font-weight:700;color:var(--text-primary);margin-bottom:4px">
+                            Loading…
+                        </div>
+                        <div id="profile-email" style="font-size:0.875rem;color:var(--text-muted);margin-bottom:8px">
+                            …
+                        </div>
+                        <div id="verified-badge" class="chip chip-teal" style="display:none;">
+                            ✓ Email verified
+                        </div>
+                    </div>
+                </div>
+
+                <form id="profile-form" novalidate>
+                    <div class="field">
+                        <label for="name">Display name</label>
+                        <input id="name" type="text" class="input" placeholder="Your full name" required/>
+                    </div>
+                    <button type="submit" id="profile-save-btn" class="btn btn-primary ripple">
+                        Save Changes
+                    </button>
+                </form>
             </div>
-            <div style="text-align:center;padding:1.25rem;background:var(--surface-2);border-radius:var(--radius-lg)">
-                <div class="stat-value" id="p-avg" style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">—</div>
-                <div class="stat-label" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Avg score</div>
+
+            <!-- Password Card -->
+            <div class="card mb-3">
+                <h3 style="margin-bottom:1.25rem;">Change Password</h3>
+                <div id="pwd-success" class="alert alert-success hidden" style="margin-bottom:1rem">
+                    Password updated successfully!
+                </div>
+                <div id="pwd-error" class="alert alert-error hidden" style="margin-bottom:1rem"></div>
+                <form id="password-form" novalidate>
+                    <div class="field">
+                        <label for="current-password">Current password</label>
+                        <input id="current-password" type="password" class="input" placeholder="Your current password"/>
+                    </div>
+                    <div class="field">
+                        <label for="new-password">New password</label>
+                        <input id="new-password" type="password" class="input" placeholder="Min 8 characters"/>
+                    </div>
+                    <div class="field">
+                        <label for="confirm-new-password">Confirm new password</label>
+                        <input id="confirm-new-password" type="password" class="input" placeholder="Repeat new password"/>
+                    </div>
+                    <button type="submit" id="password-save-btn" class="btn btn-primary ripple">
+                        Update Password
+                    </button>
+                </form>
             </div>
-            <div style="text-align:center;padding:1.25rem;background:var(--surface-2);border-radius:var(--radius-lg)">
-                <div class="stat-value" id="p-completed" style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">—</div>
-                <div class="stat-label" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Completed</div>
-            </div>
-            <div style="text-align:center;padding:1.25rem;background:var(--surface-2);border-radius:var(--radius-lg)">
-                <div class="stat-value" id="p-best" style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">—</div>
-                <div class="stat-label" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Best score</div>
+
+            <!-- Stats Card -->
+            <div class="card">
+                <h3 style="margin-bottom:1.25rem">Your Stats</h3>
+                <div class="grid-2" style="gap:1rem">
+                    <div style="text-align:center;padding:1.25rem;background:var(--surface-2);border-radius:var(--radius-lg)">
+                        <div class="stat-value" id="p-total" style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">—</div>
+                        <div class="stat-label" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Total interviews</div>
+                    </div>
+                    <div style="text-align:center;padding:1.25rem;background:var(--surface-2);border-radius:var(--radius-lg)">
+                        <div class="stat-value" id="p-avg" style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">—</div>
+                        <div class="stat-label" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Avg score</div>
+                    </div>
+                    <div style="text-align:center;padding:1.25rem;background:var(--surface-2);border-radius:var(--radius-lg)">
+                        <div class="stat-value" id="p-completed" style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">—</div>
+                        <div class="stat-label" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Completed</div>
+                    </div>
+                    <div style="text-align:center;padding:1.25rem;background:var(--surface-2);border-radius:var(--radius-lg)">
+                        <div class="stat-value" id="p-best" style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">—</div>
+                        <div class="stat-label" style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Best score</div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-
-</main>
+    </main>
+</div>
 
 <div id="toast-container"></div>
 <script type="module">

@@ -4,41 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Resume Coach — SkillSprint</title>
+    <meta name="description" content="Chat with an AI coach that reviews your resume, identifies skill gaps, suggests learning topics, and gives resume improvement advice." />
     <link rel="icon" href="../public/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="../js/theme.js"></script>
-    <link rel="stylesheet" href="../css/base.css?v=16" />
-    <link rel="stylesheet" href="../css/3d-effects.css?v=16" />
-    <link rel="stylesheet" href="../css/animations.css?v=16" />
-    <link rel="stylesheet" href="../css/components.css?v=16" />
-    <link rel="stylesheet" href="../css/dashboard.css?v=16" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/3d-effects.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
     <style>
         body { background: var(--bg); color: var(--text-primary); }
         .resume-chat-page { max-width: 1180px; margin: 0 auto; padding: 1.5rem; }
         .resume-chat-header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:1.5rem; flex-wrap:wrap; }
-        .resume-chat-title { font-size:2rem; margin:0; color:#0f172a; }
-        .resume-chat-description { color: #475569; max-width:760px; }
+        .resume-chat-title { font-size:2rem; margin:0; color:var(--text-primary); }
+        .resume-chat-description { color: var(--text-muted); max-width:760px; }
         .resume-chat-wrap { display:grid; grid-template-columns: 1.45fr 0.55fr; gap:1.5rem; }
-        .resume-chat-panel, .resume-chat-info { background: linear-gradient(145deg, var(--surface) 0%, var(--surface-elevated) 100%); border: 1px solid var(--border); border-radius: 1.5rem; padding:1.5rem; box-shadow: var(--shadow-sm); }
-        .resume-chat-panel { display:flex; flex-direction:column; height:calc(100vh - 160px); }
-        .chat-thread { display:flex; flex-direction:column; gap:1rem; flex:1; overflow-y:auto; padding:1rem; border:1px solid #e2e8f0; border-radius:1.25rem; background: #f8fafc; }
-        .chat-bubble { padding:1rem 1.2rem; border-radius: 1.25rem; max-width: 82%; line-height:1.65; box-shadow: 0 10px 24px rgba(15,23,42,0.08); color: #0f172a !important; border: 1px solid rgba(15,23,42,0.08); }
-        .chat-bubble-user { align-self:flex-end; background: #93c5fd !important; color:#0f172a !important; border-bottom-right-radius:0.4rem; }
-        .chat-bubble-assistant { align-self:flex-start; background: #e2e8f0 !important; color: #0f172a !important; border-bottom-left-radius:0.4rem; }
-        .chat-bubble-text { word-break: break-word; white-space: pre-wrap; color: inherit !important; }
-        .chat-bubble-role { font-size:0.72rem; opacity:0.75; margin-bottom:0.35rem; letter-spacing:0.01em; color:#475569; }
+        .resume-chat-panel, .resume-chat-info { background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); padding:1.5rem; box-shadow: var(--shadow-sm); }
+        .resume-chat-panel { display:flex; flex-direction:column; height:calc(100vh - 200px); min-height: 520px; }
+        .chat-thread { display:flex; flex-direction:column; gap:1rem; flex:1; overflow-y:auto; padding:1.25rem; border:1px solid var(--border-strong); border-radius:var(--radius-lg); background: var(--surface-3); }
+        .chat-bubble { padding:0.875rem 1.125rem; border-radius: var(--radius-lg); max-width: 82%; line-height:1.6; color: var(--text-primary); border: 1px solid var(--border); }
+        .chat-bubble-user { align-self:flex-end; background: var(--accent-light); color: var(--accent-text); border-bottom-right-radius:0.25rem; border-color: transparent; }
+        .chat-bubble-assistant { align-self:flex-start; background: var(--surface); color: var(--text-primary); border-bottom-left-radius:0.25rem; }
+        .chat-bubble-text { word-break: break-word; white-space: pre-wrap; color: inherit; }
+        .chat-bubble-role { font-size:0.72rem; opacity:0.75; margin-bottom:0.35rem; letter-spacing:0.01em; color: var(--text-muted); font-weight: 600; }
         .chat-input-row { display:flex; gap:0.75rem; margin-top:1rem; }
-        .chat-input-row textarea { flex:1; min-height: 150px; resize: vertical; border-radius: 1rem; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; padding:1rem 1.1rem; box-shadow: inset 0 0 0 1px rgba(148,163,184,0.18); }
-        .chat-input-row textarea::placeholder { color: #94a3b8; }
-        .chat-input-row button { width: 160px; border-radius: 1rem; }
-        .resume-chat-info { position: sticky; top: 1.5rem; align-self: flex-start; }
-        .resume-chat-info h3, .resume-chat-info h4 { margin-top:0; color:#0f172a; }
-        .resume-chat-info p, .resume-chat-info label { color: #475569; }
+        .chat-input-row textarea { flex:1; min-height: 60px; height: 60px; resize: none; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-primary); padding:0.75rem 1rem; }
+        .chat-input-row textarea::placeholder { color: var(--text-muted); }
+        .chat-input-row button { width: 120px; border-radius: var(--radius-md); }
+        .resume-chat-info { position: sticky; top: 1.5rem; align-self: flex-start; max-height: calc(100vh - 120px); overflow-y: auto; }
+        .resume-chat-info h3, .resume-chat-info h4 { margin-top:0; color:var(--text-primary); }
+        .resume-chat-info p, .resume-chat-info label { color: var(--text-muted); }
         .resume-chat-info select, .resume-chat-info button { width:100%; }
-        .summary-box { background: #f8fafc; border:1px solid #e2e8f0; border-radius:1rem; padding:1rem; margin-top:0.85rem; }
-        .summary-box strong { display:block; margin-bottom:0.5rem; color:#0f172a; }
-        .summary-box ul { margin:0; padding-left:1.2rem; color:#475569; }
-        .resume-chat-info .btn-block { width:100%; }
-        .side-section { margin-top:1rem; }
+        .summary-box { background: var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem; margin-top:0.85rem; }
+        .summary-box strong { display:block; margin-bottom:0.5rem; color:var(--text-primary); }
+        .summary-box ul { margin:0; padding-left:1.2rem; color:var(--text-secondary); }
+        .resume-chat-info .btn-block { width:100%; text-align: left; justify-content: flex-start; }
+        .side-section { margin-top:1.5rem; }
         .resume-chat-actions { display:grid; gap:0.75rem; margin-top:1rem; }
         .resume-chat-siderow { display:flex; gap:0.75rem; }
         .resume-chat-siderow select { flex:1; }
@@ -49,24 +53,25 @@
     <div class="resume-chat-page">
         <div class="resume-chat-header">
             <div>
-                <div>
-                    <div class="eyebrow">Coach</div>
-                    <h1 class="resume-chat-title">Resume Coach</h1>
-                    <p class="resume-chat-description">Chat with an AI coach that reviews your resume, identifies skill gaps, suggests learning topics, and gives resume improvement advice.</p>
-                </div>
+                <div class="eyebrow">Coach</div>
+                <h1 class="resume-chat-title">Resume Coach</h1>
+                <p class="resume-chat-description">Chat with an AI coach that reviews your resume, identifies skill gaps, suggests learning topics, and gives resume improvement advice.</p>
             </div>
-            <a href="/pages/dashboard.html" class="btn btn-ghost btn-sm">← Back to dashboard</a>
+            <a href="/pages/dashboard.html" class="btn btn-secondary btn-sm" title="Back to Dashboard">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span class="nav-btn-text">Dashboard</span>
+            </a>
         </div>
 
         <div class="resume-chat-wrap">
             <section class="resume-chat-panel">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap: wrap;">
                     <div>
-                        <h3 style="margin:0; color:#f8fafc;">Resume Coach</h3>
-                        <p style="margin:0.35rem 0 0; color:#94a3b8; font-size:0.95rem;">Talk anytime about careers or resume improvements.</p>
+                        <h3 style="margin:0; color:var(--text-primary);">Interactive Session</h3>
+                        <p style="margin:0.35rem 0 0; color:var(--text-muted); font-size:0.9rem;">Talk anytime about careers or resume improvements.</p>
                     </div>
                     <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-                        <button id="regenerate-summary-top" type="button" class="btn btn-outline">Regenerate summary</button>
+                        <button id="regenerate-summary-top" type="button" class="btn btn-outline btn-sm">Regenerate summary</button>
                     </div>
                 </div>
                 <div class="chat-thread" id="resume-chat-thread"></div>
@@ -78,19 +83,26 @@
 
             <aside class="resume-chat-info">
                 <h3>Your resume</h3>
-                <p>Select the active resume to review. If no resume is available, paste your resume into the dashboard first.</p>
-                <label for="resume-chat-select" class="field-label">Active resume</label>
-                <select id="resume-chat-select" class="input"></select>
-                <div style="margin-top:0.75rem">
+                <p class="text-sm">Select the active resume to review. If no resume is available, upload one in the dashboard first.</p>
+                
+                <div class="field" style="margin-top: 1rem;">
+                    <label for="resume-chat-select" class="field-label">Active resume</label>
+                    <select id="resume-chat-select" class="input"></select>
+                </div>
+
+                <div style="margin-top:1rem">
                     <label for="resume-chat-conversations" class="field-label">Conversations</label>
-                    <div style="display:flex; gap:8px;">
-                        <select id="resume-chat-conversations" class="input" style="flex:1"></select>
-                        <button id="load-conversation" class="btn btn-ghost" type="button">Load</button>
-                        <button id="new-conversation" class="btn btn-primary" type="button">New Chat</button>
+                    <div style="display:flex; flex-direction: column; gap:8px;">
+                        <select id="resume-chat-conversations" class="input"></select>
+                        <div style="display:flex; gap:8px;">
+                            <button id="load-conversation" class="btn btn-secondary btn-sm" style="flex:1" type="button">Load</button>
+                            <button id="new-conversation" class="btn btn-primary btn-sm" style="flex:1" type="button">New Chat</button>
+                        </div>
                     </div>
                 </div>
+
                 <div class="side-section">
-                    <h4>Summary</h4>
+                    <h4>AI Summary</h4>
                     <div class="summary-box">
                         <strong>Strong points</strong>
                         <ul id="summary-strengths"><li>Ask a question to generate the summary.</li></ul>
@@ -104,11 +116,14 @@
                         <ul id="summary-skills"><li>Ask a question to generate the summary.</li></ul>
                     </div>
                 </div>
-                <div class="side-section">
+                
+                <div class="side-section" style="padding-bottom:1rem">
                     <h4>Quick prompts</h4>
-                    <button type="button" class="btn btn-secondary btn-block" id="prompt-strength">What are my strongest resume points?</button>
-                    <button type="button" class="btn btn-secondary btn-block" id="prompt-weakness">What weakness should I fix?</button>
-                    <button type="button" class="btn btn-secondary btn-block" id="prompt-learn">What should I learn next?</button>
+                    <div style="display:flex; flex-direction:column; gap:8px">
+                        <button type="button" class="btn btn-ghost btn-sm btn-block" id="prompt-strength">⚡ Strongest points?</button>
+                        <button type="button" class="btn btn-ghost btn-sm btn-block" id="prompt-weakness">⚡ Weakness to fix?</button>
+                        <button type="button" class="btn btn-ghost btn-sm btn-block" id="prompt-learn">⚡ Skills to learn?</button>
+                    </div>
                 </div>
             </aside>
         </div>

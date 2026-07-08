@@ -3,116 +3,36 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>History — SkillSprint - AI Interview Coach </title>
+    <title>History — SkillSprint</title>
+    <meta name="description" content="All your past interview sessions." />
     <link rel="icon" href="../public/favicon.ico"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-        <script src="../js/theme.js"></script>
-<link rel="stylesheet" href="../css/base.css?v=16" />
-    <link rel="stylesheet" href="../css/3d-effects.css?v=16" />
-    <link rel="stylesheet" href="../css/animations.css?v=16" />
-    <link rel="stylesheet" href="../css/components.css?v=16" />
-    <link rel="stylesheet" href="../css/dashboard.css?v=16" />
-    <style>
-        /* Force circular buttons, correct sizing, and dark mode visibility on mobile viewports */
-        @media (max-width: 600px) {
-            .input {
-                background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%) !important;
-                color: var(--text-primary) !important;
-            }
-            .input:focus {
-                background: var(--surface) !important;
-                color: var(--text-primary) !important;
-            }
-            select.input option {
-                background: var(--surface) !important;
-                color: var(--text-primary) !important;
-            }
-            .nav {
-                padding: 0 1rem !important;
-                height: 60px !important;
-            }
-            .nav-brand {
-                font-size: 0.95rem !important;
-                gap: 8px !important;
-            }
-            .nav-logo {
-                width: 36px !important;
-                height: 36px !important;
-            }
-            .nav-brand span {
-                display: none !important;
-            }
-            .nav-actions {
-                gap: 10px !important;
-                display: flex !important;
-                align-items: center !important;
-            }
-            .nav-actions .btn {
-                height: 36px !important;
-                width: 36px !important;
-                padding: 0 !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                font-size: 1.1rem !important;
-                border-radius: 50% !important;
-                min-width: unset !important;
-                box-shadow: var(--shadow-sm) !important;
-                background: var(--surface-2) !important;
-                border: 1px solid var(--border) !important;
-                color: var(--text-primary) !important;
-            }
-            .nav-user-name {
-                display: none !important;
-            }
-            .nav-user {
-                padding: 0 !important;
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-            }
-            .nav-user .avatar {
-                width: 36px !important;
-                height: 36px !important;
-                font-size: 0.95rem !important;
-            }
-            .history-item-row {
-                display: flex !important;
-                flex-direction: row !important;
-                flex-wrap: wrap !important;
-                align-items: center !important;
-                justify-content: space-between !important;
-                gap: 10px !important;
-            }
-            .history-item-row > div:first-child {
-                flex: 1 !important;
-                min-width: 200px !important;
-            }
-            .history-item-row > div:last-child {
-                display: flex !important;
-                align-items: center !important;
-                gap: 8px !important;
-                flex-shrink: 0 !important;
-                border-top: none !important;
-                padding-top: 0 !important;
-                margin-top: 0 !important;
-            }
-        }
-    </style>
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/3d-effects.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
 </head>
 <body>
 <div class="dashboard-layout">
 
     <nav class="nav">
         <a class="nav-brand" href="/pages/dashboard.html">
-            <div class="nav-logo"><img src="../public/skill-sprint-logo.svg" alt="SkillSprint Logo" /></div> SkillSprint <span style="font-size:0.8rem;font-weight:500;color:var(--text-muted);margin-left:4px;">- AI Interview Coach</span>
+            <div class="nav-logo"><img src="../public/skill-sprint-logo.svg" alt="SkillSprint Logo" /></div>
+            SkillSprint <span class="nav-brand-subtitle font-medium text-xs text-muted mt-1">AI Coach</span>
         </a>
         <div class="nav-actions">
-            <a href="/pages/dashboard.html" class="btn btn-secondary btn-sm">← <span class="nav-btn-text" style="display: none;">Dashboard</span></a>
-            <button class="btn btn-ghost btn-sm" data-action="logout">🚪 <span class="nav-btn-text" style="display: none;">Sign out</span></button>
+            <a href="/pages/dashboard.html" class="btn btn-secondary btn-sm" title="Back to Dashboard">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span class="nav-btn-text">Dashboard</span>
+            </a>
+            <button class="btn btn-ghost btn-sm" data-action="logout" title="Sign out">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span class="nav-btn-text">Sign out</span>
+            </button>
         </div>
     </nav>
 
@@ -124,7 +44,7 @@
         </div>
 
         <!-- Filter bar -->
-        <div class="card" style="display:flex;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center;padding:1rem 1.1rem">
+        <div class="card mb-3" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:1rem 1.25rem">
             <select id="filter-status" class="input" style="width:auto;padding:8px 14px;font-size:0.85rem">
                 <option value="">All statuses</option>
                 <option value="completed">Completed</option>
@@ -134,17 +54,19 @@
         </div>
 
         <!-- List -->
-        <div id="history-list" style="display:flex;flex-direction:column;gap:10px">
+        <div id="history-list" style="display:flex;flex-direction:column;gap:12px">
             <div class="skeleton" style="height:72px;border-radius:var(--radius-lg)"></div>
             <div class="skeleton" style="height:72px;border-radius:var(--radius-lg)"></div>
             <div class="skeleton" style="height:72px;border-radius:var(--radius-lg)"></div>
         </div>
 
         <div id="no-history" class="empty-state hidden">
-            <div class="empty-state-icon">🎙️</div>
+            <div class="empty-state-icon">
+                <svg class="icon icon-lg" style="margin: 0 auto; stroke: var(--text-muted);" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
             <h4>No interviews yet</h4>
             <p>Start your first mock interview from the dashboard.</p>
-            <a href="/pages/dashboard.html" class="btn btn-primary btn-sm" style="margin-top:1rem">Go to Dashboard</a>
+            <a href="/pages/dashboard.html" class="btn btn-primary btn-sm mt-3">Go to Dashboard</a>
         </div>
 
         <!-- Pagination -->
@@ -215,21 +137,27 @@ async function loadHistory(page = 1) {
         list.innerHTML = filtered.map(iv => {
             const score = iv.report?.scores?.overall;
             const scoreHtml = score
-                ? `<span style="font-weight:700;font-size:0.95rem;color:${scoreColor(score)}">${score}/10</span>`
+                ? `<span class="chip" style="background:none;color:${scoreColor(score)};border-color:${scoreColor(score)};font-weight:700">${score}/10</span>`
                 : '';
             const duration = iv.duration ? formatDuration(iv.duration) : '—';
             const statusColor = { completed:'var(--success)', in_progress:'var(--warning)', abandoned:'var(--text-muted)' }[iv.status] || 'var(--text-muted)';
 
             return `
             <div class="card card-hover" style="padding:1rem 1.25rem" data-id="${iv._id}">
-                <div class="history-item-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-                    <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">
+                <div class="interview-row-left" style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px">
+                    <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:200px">
                         <div class="avatar avatar-sm" style="flex-shrink:0">${initials(iv.role)}</div>
                         <div style="min-width:0">
-                            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary);
-                                white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(iv.role)}</div>
-                            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px">
-                                ${iv.expLevel} · ${formatDate(iv.createdAt)} · ⏱ ${duration}
+                            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(iv.role)}</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                                <span>${iv.expLevel}</span>
+                                <span>·</span>
+                                <span>${formatDate(iv.createdAt)}</span>
+                                <span>·</span>
+                                <span style="display:inline-flex;align-items:center;gap:2px">
+                                    <svg class="icon icon-xs" viewBox="0 0 24 24" style="stroke:currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                    ${duration}
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -239,9 +167,11 @@ async function loadHistory(page = 1) {
                             ${iv.status.replace('_',' ')}
                         </span>
                         ${score ? `<a href="/pages/report.html?id=${iv._id}" class="btn btn-secondary btn-sm">View</a>` : ''}
-                        <button class="btn btn-sm" data-delete="${iv._id}"
-                            style="color:var(--danger);border-color:rgba(226,75,74,0.3);background:rgba(226,75,74,0.05)"
-                            title="Delete interview">🗑</button>
+                        <button class="btn btn-sm btn-ghost" data-delete="${iv._id}"
+                            style="color:var(--danger);padding:6px;min-width:auto"
+                            title="Delete interview">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" style="stroke:currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                        </button>
                     </div>
                 </div>
             </div>`;
